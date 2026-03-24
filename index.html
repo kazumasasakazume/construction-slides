@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>建設業の若手離れ、本当の原因は「キツさ」じゃなかった - スライド</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "Noto Sans JP", "Hiragino Sans", sans-serif; background: #111; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; }
+  #slide-container { transform-origin: center center; box-shadow: 0 4px 40px rgba(0,0,0,0.4); }
+  .fullscreen-hint { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); color: #555; font-size: 13px; pointer-events: none; }
+  .slide {
+    width: 1280px; height: 720px;
+    background: #fff;
+    position: relative;
+    display: none;
+    padding: 80px 80px 60px 80px;
+    overflow: hidden;
+  }
+  .slide.active { display: flex; flex-direction: column; justify-content: center; margin: 0 auto; }
+  .logo { position: absolute; top: 20px; right: 32px; width: 130px; }
+  .cta-badge {
+    position: absolute; top: 22px; left: 32px;
+    background: linear-gradient(135deg, #7B4FFF 0%, #3DBCF6 100%);
+    color: #fff; font-weight: 700; font-size: 15px;
+    padding: 9px 20px; border-radius: 8px;
+    letter-spacing: 0.03em; white-space: nowrap;
+    box-shadow: 0 2px 10px rgba(123,79,255,0.25);
+  }
+  .slide-number { position: absolute; bottom: 24px; right: 32px; color: #999; font-size: 14px; }
+  .source { position: absolute; bottom: 24px; left: 32px; color: #999; font-size: 12px; max-width: 60%; }
+  h1 { font-size: 42px; color: #333; margin-bottom: 24px; line-height: 1.4; }
+  h2 { font-size: 36px; color: #2DA779; margin-bottom: 20px; line-height: 1.4; }
+  p { font-size: 24px; color: #555; line-height: 1.8; }
+  ul { font-size: 22px; color: #555; line-height: 2.0; list-style: none; padding-left: 0; }
+  ul li::before { content: "▸ "; color: #2DA779; font-weight: bold; }
+  .highlight { font-size: 64px; font-weight: bold; color: #333; }
+  .highlight-num { color: #2DA779; }
+  .highlight-red { color: #D66548; }
+  .subtitle { font-size: 20px; color: #999; margin-top: 8px; }
+  .two-col { display: flex; gap: 60px; width: 100%; }
+  .two-col > div { flex: 1; }
+  .divider { border: none; border-top: 1px solid #e0e0e0; margin: 20px 0; }
+  .nav-hint { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); color: #ccc; font-size: 12px; }
+  .data-card { background: #f8f8f8; border-left: 4px solid #2DA779; padding: 20px 28px; margin-bottom: 16px; border-radius: 0 8px 8px 0; }
+  .data-card .label { font-size: 18px; color: #999; margin-bottom: 4px; }
+  .data-card .value { font-size: 48px; font-weight: bold; color: #333; }
+  .data-card .value .accent { color: #2DA779; }
+  .data-card .value .red { color: #D66548; }
+  .data-card .note { font-size: 16px; color: #777; margin-top: 4px; }
+  .vs-box { display: flex; gap: 40px; width: 100%; }
+  .vs-box > div { flex: 1; padding: 28px; border-radius: 8px; }
+  .vs-left { background: #f0f0f0; }
+  .vs-right { background: #eef8f4; }
+  .vs-box h3 { font-size: 22px; margin-bottom: 16px; }
+  .vs-box ul { font-size: 20px; line-height: 2.0; }
+  .step-num { display: inline-block; width: 40px; height: 40px; line-height: 40px; text-align: center; background: #2DA779; color: #fff; border-radius: 50%; font-weight: bold; font-size: 20px; margin-right: 12px; }
+  .step-item { display: flex; align-items: flex-start; margin-bottom: 20px; }
+  .step-item .step-text { font-size: 22px; color: #555; line-height: 1.6; padding-top: 6px; }
+  .step-item .step-text strong { color: #333; }
+  .bar-chart { display: flex; align-items: flex-end; gap: 40px; margin-top: 20px; }
+  .bar-item { display: flex; flex-direction: column; align-items: center; }
+  .bar { width: 80px; border-radius: 8px 8px 0 0; }
+  .bar-label { font-size: 16px; color: #777; margin-top: 8px; }
+  .bar-value { font-size: 22px; font-weight: bold; margin-bottom: 4px; }
+  .flow-arrow { font-size: 32px; color: #D66548; text-align: center; margin: 8px 0; }
+  .flow-box { background: #f8f8f8; border: 1px solid #e0e0e0; border-radius: 8px; padding: 16px 24px; text-align: center; font-size: 22px; color: #555; }
+  .flow-box.highlight-box { background: #eef8f4; border-color: #2DA779; color: #333; font-weight: bold; }
+</style>
+</head>
+<body>
+<div id="slide-container">
+
+<!-- スライド1: タイトル -->
+<section class="slide active">
+  <div class="cta-badge">建設業の業務代行 ／ 無料相談受付中</div>
+  <svg class="logo" width="191" height="46" viewBox="0 0 191 46" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_2546_31)"><path d="M47.7754 23.7654L54.2509 7.75122H60.5929L54.1173 23.7654H47.7754ZM57.4065 23.7654L63.8821 7.75122H70.1829L63.7484 23.7654H57.4065ZM62.8028 37.9705L73.2048 12.1916H82.7948L72.3928 37.9705H62.8028Z" fill="#040000"/><path d="M83.9971 22.0386L89.5682 7.75122H118.276L106.055 37.9808H96.4651L106.867 12.2019H97.4519L93.5666 22.0488H83.9766L83.9971 22.0386Z" fill="#040000"/><path d="M111.02 37.9705L112.829 33.5199H117.927L136.532 7.74097H147.54L125.688 37.9705H111.01H111.02Z" fill="#040000"/><path d="M152.515 7.75122H162.146L160.337 12.2019H176.66L175.796 14.3604H185.428L184.523 16.6525H158.528L153.523 29.0897H179.517L175.889 37.9808H140.314L152.536 7.75122H152.515ZM182.221 13.4045L184.513 7.75122H179.723L177.39 13.4045H182.221ZM188.223 13.4045L190.515 7.75122H185.726L183.392 13.4045H188.223Z" fill="#040000"/><path d="M6.97921 16.7039L0 22.7374V28.7093V28.7813H0.0513933H6.97921V16.7039Z" fill="#D66548"/><path d="M19.6633 9.87891L12.6738 14.7613V28.1955H19.6633V9.87891Z" fill="#3572B7"/><path d="M33.3034 0.340332L26.3242 5.2227V27.6199H33.3034V0.340332Z" fill="#FFBC2E"/><path d="M26.3243 27.6199V33.0059L6.97987 37.8369L3.7832 39.5226V45.3403L33.3035 33.1292V27.6199H26.3243Z" fill="#2DA779"/></g><defs><clipPath id="clip0_2546_31"><rect width="190.505" height="45" fill="white" transform="translate(0 0.340332)"/></clipPath></defs></svg>
+  <h1>建設業の若手離れ<br>本当の原因は「キツさ」じゃなかった</h1>
+  <p class="subtitle">2026-03-24 ／ 若手離職・人手不足の認識ギャップ</p>
+  <div class="nav-hint">← → キーでスライド切替 ／ F でフルスクリーン</div>
+  <div class="slide-number">1 / 17</div>
+</section>
+
+<!-- スライド2: アジェンダ -->
+<section class="slide">
+  <div class="cta-badge">建設業の業務代行 ／ 無料相談受付中</div>
+  <svg class="logo" width="191" height="46" viewBox="0 0 191 46" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_2546_31)"><path d="M47.7754 23.7654L54.2509 7.75122H60.5929L54.1173 23.7654H47.7754ZM57.4065 23.7654L63.8821 7.75122H70.1829L63.7484 23.7654H57.4065ZM62.8028 37.9705L73.2048 12.1916H82.7948L72.3928 37.9705H62.8028Z" fill="#040000"/><path d="M83.9971 22.0386L89.5682 7.75122H118.276L106.055 37.9808H96.4651L106.867 12.2019H97.4519L93.5666 22.0488H83.9766L83.9971 22.0386Z" fill="#040000"/><path d="M111.02 37.9705L112.829 33.5199H117.927L136.532 7.74097H147.54L125.688 37.9705H111.01H111.02Z" fill="#040000"/><path d="M152.515 7.75122H162.146L160.337 12.2019H176.66L175.796 14.3604H185.428L184.523 16.6525H158.528L153.523 29.0897H179.517L175.889 37.9808H140.314L152.536 7.75122H152.515ZM182.221 13.4045L184.513 7.75122H179.723L177.39 13.4045H182.221ZM188.223 13.4045L190.515 7.75122H185.726L183.392 13.4045H188.223Z" fill="#040000"/><path d="M6.97921 16.7039L0 22.7374V28.7093V28.7813H0.0513933H6.97921V16.7039Z" fill="#D66548"/><path d="M19.6633 9.87891L12.6738 14.7613V28.1955H19.6633V9.87891Z" fill="#3572B7"/><path d="M33.3034 0.340332L26.3242 5.2227V27.6199H33.3034V0.340332Z" fill="#FFBC2E"/><path d="M26.3243 27.6199V33.0059L6.97987 37.8369L3.7832 39.5226V45.3403L33.3035 33.1292V27.6199H26.3243Z" fill="#2DA779"/></g><defs><clipPath id="clip0_2546_31"><rect width="190.505" height="45" fill="white" transform="translate(0 0.340332)"/></clipPath></defs></svg>
+  <h2>今日話すこと</h2>
+  <ul style="font-size: 28px; line-height: 2.4;">
+    <li>数字で見る「人手不足」のリアル</li>
+    <li>なぜ辞める？ 企業と若者の「認識ギャップ」</li>
+    <li>明日からできる3つの定着のヒント</li>
+  </ul>
+  <div class="slide-number">2 / 17</div>
+</section>
+
+<!-- スライド3: 求人倍率データ -->
+<section class="slide">
+  <div class="cta-badge">建設業の業務代行 ／ 無料相談受付中</div>
+  <svg class="logo" width="191" height="46" viewBox="0 0 191 46" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_2546_31)"><path d="M47.7754 23.7654L54.2509 7.75122H60.5929L54.1173 23.7654H47.7754ZM57.4065 23.7654L63.8821 7.75122H70.1829L63.7484 23.7654H57.4065ZM62.8028 37.9705L73.2048 12.1916H82.7948L72.3928 37.9705H62.8028Z" fill="#040000"/><path d="M83.9971 22.0386L89.5682 7.75122H118.276L106.055 37.9808H96.4651L106.867 12.2019H97.4519L93.5666 22.0488H83.9766L83.9971 22.0386Z" fill="#040000"/><path d="M111.02 37.9705L112.829 33.5199H117.927L136.532 7.74097H147.54L125.688 37.9705H111.01H111.02Z" fill="#040000"/><path d="M152.515 7.75122H162.146L160.337 12.2019H176.66L175.796 14.3604H185.428L184.523 16.6525H158.528L153.523 29.0897H179.517L175.889 37.9808H140.314L152.536 7.75122H152.515ZM182.221 13.4045L184.513 7.75122H179.723L177.39 13.4045H182.221ZM188.223 13.4045L190.515 7.75122H185.726L183.392 13.4045H188.223Z" fill="#040000"/><path d="M6.97921 16.7039L0 22.7374V28.7093V28.7813H0.0513933H6.97921V16.7039Z" fill="#D66548"/><path d="M19.6633 9.87891L12.6738 14.7613V28.1955H19.6633V9.87891Z" fill="#3572B7"/><path d="M33.3034 0.340332L26.3242 5.2227V27.6199H33.3034V0.340332Z" fill="#FFBC2E"/><path d="M26.3243 27.6199V33.0059L6.97987 37.8369L3.7832 39.5226V45.3403L33.3035 33.1292V27.6199H26.3243Z" fill="#2DA779"/></g><defs><clipPath id="clip0_2546_31"><rect width="190.505" height="45" fill="white" transform="translate(0 0.340332)"/></clipPath></defs></svg>
+  <h2>有効求人倍率の比較</h2>
+  <div style="display: flex; gap: 32px; margin-top: 16px;">
+    <div class="data-card" style="flex: 1;">
+      <div class="label">建築・土木・測量技術者</div>
+      <div class="value"><span class="red">4.93</span>倍</div>
+    </div>
+    <div class="data-card" style="flex: 1;">
+      <div class="label">躯体工事</div>
+      <div class="value"><span class="red">7.65</span>倍</div>
+    </div>
+    <div class="data-card" style="flex: 1;">
+      <div class="label">全産業平均</div>
+      <div class="value">1.24倍</div>
+    </div>
+  </div>
+  <p style="margin-top: 24px; font-size: 22px; color: #777;">→ 1人の求職者を約5社が取り合っている状態</p>
+  <div class="source">出典: 厚生労働省 一般職業紹介状況（2025年）</div>
+  <div class="slide-number">3 / 17</div>
+</section>
+
+<!-- スライド4: 離職率データ -->
+<section class="slide">
+  <div class="cta-badge">建設業の業務代行 ／ 無料相談受付中</div>
+  <svg class="logo" width="191" height="46" viewBox="0 0 191 46" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_2546_31)"><path d="M47.7754 23.7654L54.2509 7.75122H60.5929L54.1173 23.7654H47.7754ZM57.4065 23.7654L63.8821 7.75122H70.1829L63.7484 23.7654H57.4065ZM62.8028 37.9705L73.2048 12.1916H82.7948L72.3928 37.9705H62.8028Z" fill="#040000"/><path d="M83.9971 22.0386L89.5682 7.75122H118.276L106.055 37.9808H96.4651L106.867 12.2019H97.4519L93.5666 22.0488H83.9766L83.9971 22.0386Z" fill="#040000"/><path d="M111.02 37.9705L112.829 33.5199H117.927L136.532 7.74097H147.54L125.688 37.9705H111.01H111.02Z" fill="#040000"/><path d="M152.515 7.75122H162.146L160.337 12.2019H176.66L175.796 14.3604H185.428L184.523 16.6525H158.528L153.523 29.0897H179.517L175.889 37.9808H140.314L152.536 7.75122H152.515ZM182.221 13.4045L184.513 7.75122H179.723L177.39 13.4045H182.221ZM188.223 13.4045L190.515 7.75122H185.726L183.392 13.4045H188.223Z" fill="#040000"/><path d="M6.97921 16.7039L0 22.7374V28.7093V28.7813H0.0513933H6.97921V16.7039Z" fill="#D66548"/><path d="M19.6633 9.87891L12.6738 14.7613V28.1955H19.6633V9.87891Z" fill="#3572B7"/><path d="M33.3034 0.340332L26.3242 5.2227V27.6199H33.3034V0.340332Z" fill="#FFBC2E"/><path d="M26.3243 27.6199V33.0059L6.97987 37.8369L3.7832 39.5226V45.3403L33.3035 33.1292V27.6199H26.3243Z" fill="#2DA779"/></g><defs><clipPath id="clip0_2546_31"><rect width="190.505" height="45" fill="white" transform="translate(0 0.340332)"/></clipPath></defs></svg>
+  <h2>高卒3年以内の離職率</h2>
+  <div style="display: flex; align-items: flex-end; gap: 60px; margin-top: 32px; justify-content: center;">
+    <div style="text-align: center;">
+      <div style="font-size: 20px; font-weight: bold; color: #D66548; margin-bottom: 8px;">43.2%</div>
+      <div style="width: 120px; height: 260px; background: #D66548; border-radius: 8px 8px 0 0; margin: 0 auto;"></div>
+      <div style="font-size: 18px; color: #555; margin-top: 12px;">建設業</div>
+    </div>
+    <div style="text-align: center;">
+      <div style="font-size: 20px; font-weight: bold; color: #999; margin-bottom: 8px;">38.4%</div>
+      <div style="width: 120px; height: 230px; background: #ccc; border-radius: 8px 8px 0 0; margin: 0 auto;"></div>
+      <div style="font-size: 18px; color: #555; margin-top: 12px;">全産業平均</div>
+    </div>
+    <div style="text-align: center;">
+      <div style="font-size: 20px; font-weight: bold; color: #999; margin-bottom: 8px;">約28%</div>
+      <div style="width: 120px; height: 170px; background: #ccc; border-radius: 8px 8px 0 0; margin: 0 auto;"></div>
+      <div style="font-size: 18px; color: #555; margin-top: 12px;">製造業</div>
+    </div>
+  </div>
+  <p style="margin-top: 20px; font-size: 20px; color: #777; text-align: center;">製造業と比べ高卒で約15ポイント差</p>
+  <div class="source">出典: 厚生労働省 新規学卒就職者の離職状況</div>
+  <div class="slide-number">4 / 17</div>
+</section>
+
+<!-- スライド5: 年齢構成 -->
+<section class="slide">
+  <div class="cta-badge">建設業の業務代行 ／ 無料相談受付中</div>
+  <svg class="logo" width="191" height="46" viewBox="0 0 191 46" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_2546_31)"><path d="M47.7754 23.7654L54.2509 7.75122H60.5929L54.1173 23.7654H47.7754ZM57.4065 23.7654L63.8821 7.75122H70.1829L63.7484 23.7654H57.4065ZM62.8028 37.9705L73.2048 12.1916H82.7948L72.3928 37.9705H62.8028Z" fill="#040000"/><path d="M83.9971 22.0386L89.5682 7.75122H118.276L106.055 37.9808H96.4651L106.867 12.2019H97.4519L93.5666 22.0488H83.9766L83.9971 22.0386Z" fill="#040000"/><path d="M111.02 37.9705L112.829 33.5199H117.927L136.532 7.74097H147.54L125.688 37.9705H111.01H111.02Z" fill="#040000"/><path d="M152.515 7.75122H162.146L160.337 12.2019H176.66L175.796 14.3604H185.428L184.523 16.6525H158.528L153.523 29.0897H179.517L175.889 37.9808H140.314L152.536 7.75122H152.515ZM182.221 13.4045L184.513 7.75122H179.723L177.39 13.4045H182.221ZM188.223 13.4045L190.515 7.75122H185.726L183.392 13.4045H188.223Z" fill="#040000"/><path d="M6.97921 16.7039L0 22.7374V28.7093V28.7813H0.0513933H6.97921V16.7039Z" fill="#D66548"/><path d="M19.6633 9.87891L12.6738 14.7613V28.1955H19.6633V9.87891Z" fill="#3572B7"/><path d="M33.3034 0.340332L26.3242 5.2227V27.6199H33.3034V0.340332Z" fill="#FFBC2E"/><path d="M26.3243 27.6199V33.0059L6.97987 37.8369L3.7832 39.5226V45.3403L33.3035 33.1292V27.6199H26.3243Z" fill="#2DA779"/></g><defs><clipPath id="clip0_2546_31"><rect width="190.505" height="45" fill="white" transform="translate(0 0.340332)"/></clipPath></defs></svg>
+  <h2>建設業 就業者の年齢構成</h2>
+  <div style="display: flex; gap: 48px; margin-top: 24px; align-items: center;">
+    <div style="flex: 1;">
+      <div class="data-card">
+        <div class="label">55歳以上</div>
+        <div class="value"><span class="red">約37%</span></div>
+      </div>
+      <div class="data-card">
+        <div class="label">29歳以下</div>
+        <div class="value">わずか <span class="accent" style="color: #2DA779;">12%</span></div>
+      </div>
+    </div>
+    <div style="flex: 1;">
+      <div class="data-card" style="border-left-color: #D66548;">
+        <div class="label">人手不足倒産（2025年・建設業）</div>
+        <div class="value"><span class="red">113件</span></div>
+        <div class="note">初の100件超え・3年連続過去最多</div>
+      </div>
+    </div>
+  </div>
+  <div class="source">出典: 日本建設業連合会 建設業ハンドブック ／ 帝国データバンク（2025年）</div>
+  <div class="slide-number">5 / 17</div>
+</section>
+
+<!-- スライド6: 来てるのに辞める -->
+<section class="slide">
+  <div class="cta-badge">建設業の業務代行 ／ 無料相談受付中</div>
+  <svg class="logo" width="191" height="46" viewBox="0 0 191 46" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_2546_31)"><path d="M47.7754 23.7654L54.2509 7.75122H60.5929L54.1173 23.7654H47.7754ZM57.4065 23.7654L63.8821 7.75122H70.1829L63.7484 23.7654H57.4065ZM62.8028 37.9705L73.2048 12.1916H82.7948L72.3928 37.9705H62.8028Z" fill="#040000"/><path d="M83.9971 22.0386L89.5682 7.75122H118.276L106.055 37.9808H96.4651L106.867 12.2019H97.4519L93.5666 22.0488H83.9766L83.9971 22.0386Z" fill="#040000"/><path d="M111.02 37.9705L112.829 33.5199H117.927L136.532 7.74097H147.54L125.688 37.9705H111.01H111.02Z" fill="#040000"/><path d="M152.515 7.75122H162.146L160.337 12.2019H176.66L175.796 14.3604H185.428L184.523 16.6525H158.528L153.523 29.0897H179.517L175.889 37.9808H140.314L152.536 7.75122H152.515ZM182.221 13.4045L184.513 7.75122H179.723L177.39 13.4045H182.221ZM188.223 13.4045L190.515 7.75122H185.726L183.392 13.4045H188.223Z" fill="#040000"/><path d="M6.97921 16.7039L0 22.7374V28.7093V28.7813H0.0513933H6.97921V16.7039Z" fill="#D66548"/><path d="M19.6633 9.87891L12.6738 14.7613V28.1955H19.6633V9.87891Z" fill="#3572B7"/><path d="M33.3034 0.340332L26.3242 5.2227V27.6199H33.3034V0.340332Z" fill="#FFBC2E"/><path d="M26.3243 27.6199V33.0059L6.97987 37.8369L3.7832 39.5226V45.3403L33.3035 33.1292V27.6199H26.3243Z" fill="#2DA779"/></g><defs><clipPath id="clip0_2546_31"><rect width="190.505" height="45" fill="white" transform="translate(0 0.340332)"/></clipPath></defs></svg>
+  <h2>「来ない」のではなく「辞める」</h2>
+  <div style="margin-top: 20px;">
+    <div class="flow-box highlight-box">新卒入職者数：約4.3万人（10年前比 +5,000人）</div>
+    <div class="flow-arrow">↓ それなのに…</div>
+    <div class="flow-box" style="background: #fdf0ed; border-color: #D66548;">建設技能者は10年間で<span style="color: #D66548; font-weight: bold;">20万人減少</span></div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-box highlight-box" style="font-size: 26px;">問題は「来ない」ではなく「辞める」</div>
+  </div>
+  <div class="source">出典: Business Insider Japan</div>
+  <div class="slide-number">6 / 17</div>
+</section>
+
+<!-- スライド7: 認識ギャップ概要 -->
+<section class="slide">
+  <div class="cta-badge">建設業の業務代行 ／ 無料相談受付中</div>
+  <svg class="logo" width="191" height="46" viewBox="0 0 191 46" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_2546_31)"><path d="M47.7754 23.7654L54.2509 7.75122H60.5929L54.1173 23.7654H47.7754ZM57.4065 23.7654L63.8821 7.75122H70.1829L63.7484 23.7654H57.4065ZM62.8028 37.9705L73.2048 12.1916H82.7948L72.3928 37.9705H62.8028Z" fill="#040000"/><path d="M83.9971 22.0386L89.5682 7.75122H118.276L106.055 37.9808H96.4651L106.867 12.2019H97.4519L93.5666 22.0488H83.9766L83.9971 22.0386Z" fill="#040000"/><path d="M111.02 37.9705L112.829 33.5199H117.927L136.532 7.74097H147.54L125.688 37.9705H111.01H111.02Z" fill="#040000"/><path d="M152.515 7.75122H162.146L160.337 12.2019H176.66L175.796 14.3604H185.428L184.523 16.6525H158.528L153.523 29.0897H179.517L175.889 37.9808H140.314L152.536 7.75122H152.515ZM182.221 13.4045L184.513 7.75122H179.723L177.39 13.4045H182.221ZM188.223 13.4045L190.515 7.75122H185.726L183.392 13.4045H188.223Z" fill="#040000"/><path d="M6.97921 16.7039L0 22.7374V28.7093V28.7813H0.0513933H6.97921V16.7039Z" fill="#D66548"/><path d="M19.6633 9.87891L12.6738 14.7613V28.1955H19.6633V9.87891Z" fill="#3572B7"/><path d="M33.3034 0.340332L26.3242 5.2227V27.6199H33.3034V0.340332Z" fill="#FFBC2E"/><path d="M26.3243 27.6199V33.0059L6.97987 37.8369L3.7832 39.5226V45.3403L33.3035 33.1292V27.6199H26.3243Z" fill="#2DA779"/></g><defs><clipPath id="clip0_2546_31"><rect width="190.505" height="45" fill="white" transform="translate(0 0.340332)"/></clipPath></defs></svg>
+  <div style="text-align: center; padding-top: 20px;">
+    <h2 style="font-size: 40px; margin-bottom: 32px;">なぜ辞めるのか？</h2>
+    <p style="font-size: 56px; font-weight: bold; color: #333;">企業と若者の<br><span style="color: #D66548;">「認識ギャップ」</span></p>
+  </div>
+  <div class="slide-number">7 / 17</div>
+</section>
+
+<!-- スライド8: 企業側 vs 若者側 -->
+<section class="slide">
+  <div class="cta-badge">建設業の業務代行 ／ 無料相談受付中</div>
+  <svg class="logo" width="191" height="46" viewBox="0 0 191 46" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_2546_31)"><path d="M47.7754 23.7654L54.2509 7.75122H60.5929L54.1173 23.7654H47.7754ZM57.4065 23.7654L63.8821 7.75122H70.1829L63.7484 23.7654H57.4065ZM62.8028 37.9705L73.2048 12.1916H82.7948L72.3928 37.9705H62.8028Z" fill="#040000"/><path d="M83.9971 22.0386L89.5682 7.75122H118.276L106.055 37.9808H96.4651L106.867 12.2019H97.4519L93.5666 22.0488H83.9766L83.9971 22.0386Z" fill="#040000"/><path d="M111.02 37.9705L112.829 33.5199H117.927L136.532 7.74097H147.54L125.688 37.9705H111.01H111.02Z" fill="#040000"/><path d="M152.515 7.75122H162.146L160.337 12.2019H176.66L175.796 14.3604H185.428L184.523 16.6525H158.528L153.523 29.0897H179.517L175.889 37.9808H140.314L152.536 7.75122H152.515ZM182.221 13.4045L184.513 7.75122H179.723L177.39 13.4045H182.221ZM188.223 13.4045L190.515 7.75122H185.726L183.392 13.4045H188.223Z" fill="#040000"/><path d="M6.97921 16.7039L0 22.7374V28.7093V28.7813H0.0513933H6.97921V16.7039Z" fill="#D66548"/><path d="M19.6633 9.87891L12.6738 14.7613V28.1955H19.6633V9.87891Z" fill="#3572B7"/><path d="M33.3034 0.340332L26.3242 5.2227V27.6199H33.3034V0.340332Z" fill="#FFBC2E"/><path d="M26.3243 27.6199V33.0059L6.97987 37.8369L3.7832 39.5226V45.3403L33.3035 33.1292V27.6199H26.3243Z" fill="#2DA779"/></g><defs><clipPath id="clip0_2546_31"><rect width="190.505" height="45" fill="white" transform="translate(0 0.340332)"/></clipPath></defs></svg>
+  <h2>離職理由の「認識ギャップ」</h2>
+  <div class="vs-box" style="margin-top: 16px;">
+    <div class="vs-left">
+      <h3 style="color: #777;">企業側が思う理由</h3>
+      <ul style="font-size: 20px;">
+        <li>作業がきつい</li>
+        <li>若者の意識が低い</li>
+        <li>根性がない</li>
+      </ul>
+    </div>
+    <div class="vs-right">
+      <h3 style="color: #2DA779;">若者の本音</h3>
+      <ul style="font-size: 20px;">
+        <li>雇用が不安定</li>
+        <li>遠方の作業所・移動負担</li>
+        <li>休みが取りにくい</li>
+        <li>教えてもらえない</li>
+        <li>業務がアナログすぎる</li>
+      </ul>
+    </div>
+  </div>
+  <p style="margin-top: 20px; font-size: 20px; color: #D66548; text-align: center; font-weight: bold;">→ 対策の方向がズレる原因に</p>
+  <div class="source">出典: トプコン ポジショニングウェブサイト</div>
+  <div class="slide-number">8 / 17</div>
+</section>
+
+<!-- スライド9: 「教えてもらえない」問題 -->
+<section class="slide">
+  <div class="cta-badge">建設業の業務代行 ／ 無料相談受付中</div>
+  <svg class="logo" width="191" height="46" viewBox="0 0 191 46" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_2546_31)"><path d="M47.7754 23.7654L54.2509 7.75122H60.5929L54.1173 23.7654H47.7754ZM57.4065 23.7654L63.8821 7.75122H70.1829L63.7484 23.7654H57.4065ZM62.8028 37.9705L73.2048 12.1916H82.7948L72.3928 37.9705H62.8028Z" fill="#040000"/><path d="M83.9971 22.0386L89.5682 7.75122H118.276L106.055 37.9808H96.4651L106.867 12.2019H97.4519L93.5666 22.0488H83.9766L83.9971 22.0386Z" fill="#040000"/><path d="M111.02 37.9705L112.829 33.5199H117.927L136.532 7.74097H147.54L125.688 37.9705H111.01H111.02Z" fill="#040000"/><path d="M152.515 7.75122H162.146L160.337 12.2019H176.66L175.796 14.3604H185.428L184.523 16.6525H158.528L153.523 29.0897H179.517L175.889 37.9808H140.314L152.536 7.75122H152.515ZM182.221 13.4045L184.513 7.75122H179.723L177.39 13.4045H182.221ZM188.223 13.4045L190.515 7.75122H185.726L183.392 13.4045H188.223Z" fill="#040000"/><path d="M6.97921 16.7039L0 22.7374V28.7093V28.7813H0.0513933H6.97921V16.7039Z" fill="#D66548"/><path d="M19.6633 9.87891L12.6738 14.7613V28.1955H19.6633V9.87891Z" fill="#3572B7"/><path d="M33.3034 0.340332L26.3242 5.2227V27.6199H33.3034V0.340332Z" fill="#FFBC2E"/><path d="M26.3243 27.6199V33.0059L6.97987 37.8369L3.7832 39.5226V45.3403L33.3035 33.1292V27.6199H26.3243Z" fill="#2DA779"/></g><defs><clipPath id="clip0_2546_31"><rect width="190.505" height="45" fill="white" transform="translate(0 0.340332)"/></clipPath></defs></svg>
+  <h2>「見て覚えろ」の悪循環</h2>
+  <div style="margin-top: 24px;">
+    <div class="flow-box">新人が入社</div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-box" style="background: #fdf0ed; border-color: #D66548;">マニュアルなし・「見て覚えろ」</div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-box" style="background: #fdf0ed; border-color: #D66548;">育たない → 辞める</div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-box" style="background: #fdf0ed; border-color: #D66548;">人手不足がさらに悪化</div>
+    <div class="flow-arrow" style="font-size: 24px;">↩ 繰り返し</div>
+  </div>
+  <div class="source">出典: 職人道場「建設職人が現場を去る本当の理由」</div>
+  <div class="slide-number">9 / 17</div>
+</section>
+
+<!-- スライド10: アナログ業務の問題 -->
+<section class="slide">
+  <div class="cta-badge">建設業の業務代行 ／ 無料相談受付中</div>
+  <svg class="logo" width="191" height="46" viewBox="0 0 191 46" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_2546_31)"><path d="M47.7754 23.7654L54.2509 7.75122H60.5929L54.1173 23.7654H47.7754ZM57.4065 23.7654L63.8821 7.75122H70.1829L63.7484 23.7654H57.4065ZM62.8028 37.9705L73.2048 12.1916H82.7948L72.3928 37.9705H62.8028Z" fill="#040000"/><path d="M83.9971 22.0386L89.5682 7.75122H118.276L106.055 37.9808H96.4651L106.867 12.2019H97.4519L93.5666 22.0488H83.9766L83.9971 22.0386Z" fill="#040000"/><path d="M111.02 37.9705L112.829 33.5199H117.927L136.532 7.74097H147.54L125.688 37.9705H111.01H111.02Z" fill="#040000"/><path d="M152.515 7.75122H162.146L160.337 12.2019H176.66L175.796 14.3604H185.428L184.523 16.6525H158.528L153.523 29.0897H179.517L175.889 37.9808H140.314L152.536 7.75122H152.515ZM182.221 13.4045L184.513 7.75122H179.723L177.39 13.4045H182.221ZM188.223 13.4045L190.515 7.75122H185.726L183.392 13.4045H188.223Z" fill="#040000"/><path d="M6.97921 16.7039L0 22.7374V28.7093V28.7813H0.0513933H6.97921V16.7039Z" fill="#D66548"/><path d="M19.6633 9.87891L12.6738 14.7613V28.1955H19.6633V9.87891Z" fill="#3572B7"/><path d="M33.3034 0.340332L26.3242 5.2227V27.6199H33.3034V0.340332Z" fill="#FFBC2E"/><path d="M26.3243 27.6199V33.0059L6.97987 37.8369L3.7832 39.5226V45.3403L33.3035 33.1292V27.6199H26.3243Z" fill="#2DA779"/></g><defs><clipPath id="clip0_2546_31"><rect width="190.505" height="45" fill="white" transform="translate(0 0.340332)"/></clipPath></defs></svg>
+  <h2>アナログ業務が離職を後押し</h2>
+  <ul style="font-size: 24px; line-height: 2.2; margin-top: 24px;">
+    <li>FAX・手書きがまだ残っている現場</li>
+    <li>現場後に事務所へ戻って手書き報告書</li>
+    <li>地域・元請けごとに安全書類の<br>　フォーマットが違う</li>
+    <li>入退場管理が手書きの現場も</li>
+  </ul>
+  <p style="margin-top: 24px; font-size: 20px; color: #777;">→ デジタルネイティブ世代にとって大きなストレス</p>
+  <div class="source">出典: Business Insider Japan</div>
+  <div class="slide-number">10 / 17</div>
+</section>
+
+<!-- スライド11: 施工管理特有の問題 -->
+<section class="slide">
+  <div class="cta-badge">建設業の業務代行 ／ 無料相談受付中</div>
+  <svg class="logo" width="191" height="46" viewBox="0 0 191 46" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_2546_31)"><path d="M47.7754 23.7654L54.2509 7.75122H60.5929L54.1173 23.7654H47.7754ZM57.4065 23.7654L63.8821 7.75122H70.1829L63.7484 23.7654H57.4065ZM62.8028 37.9705L73.2048 12.1916H82.7948L72.3928 37.9705H62.8028Z" fill="#040000"/><path d="M83.9971 22.0386L89.5682 7.75122H118.276L106.055 37.9808H96.4651L106.867 12.2019H97.4519L93.5666 22.0488H83.9766L83.9971 22.0386Z" fill="#040000"/><path d="M111.02 37.9705L112.829 33.5199H117.927L136.532 7.74097H147.54L125.688 37.9705H111.01H111.02Z" fill="#040000"/><path d="M152.515 7.75122H162.146L160.337 12.2019H176.66L175.796 14.3604H185.428L184.523 16.6525H158.528L153.523 29.0897H179.517L175.889 37.9808H140.314L152.536 7.75122H152.515ZM182.221 13.4045L184.513 7.75122H179.723L177.39 13.4045H182.221ZM188.223 13.4045L190.515 7.75122H185.726L183.392 13.4045H188.223Z" fill="#040000"/><path d="M6.97921 16.7039L0 22.7374V28.7093V28.7813H0.0513933H6.97921V16.7039Z" fill="#D66548"/><path d="M19.6633 9.87891L12.6738 14.7613V28.1955H19.6633V9.87891Z" fill="#3572B7"/><path d="M33.3034 0.340332L26.3242 5.2227V27.6199H33.3034V0.340332Z" fill="#FFBC2E"/><path d="M26.3243 27.6199V33.0059L6.97987 37.8369L3.7832 39.5226V45.3403L33.3035 33.1292V27.6199H26.3243Z" fill="#2DA779"/></g><defs><clipPath id="clip0_2546_31"><rect width="190.505" height="45" fill="white" transform="translate(0 0.340332)"/></clipPath></defs></svg>
+  <h2>施工管理の新卒が直面する現実</h2>
+  <ul style="font-size: 24px; line-height: 2.2; margin-top: 24px;">
+    <li>発注者・元請け・下請けの板挟み</li>
+    <li>急なスケジュール変更・トラブル対応</li>
+    <li>精神的・身体的ストレスの蓄積</li>
+    <li>「週休1日」がまだ大半の現実</li>
+  </ul>
+  <hr class="divider" style="margin-top: 28px;">
+  <p style="font-size: 20px; color: #777;">2024年4月〜 時間外労働の上限規制（罰則付き）が適用<br>→ 制度は変わったが、現場の運用はまだ追いつかない</p>
+  <div class="slide-number">11 / 17</div>
+</section>
+
+<!-- スライド12: パート3タイトル -->
+<section class="slide">
+  <div class="cta-badge">建設業の業務代行 ／ 無料相談受付中</div>
+  <svg class="logo" width="191" height="46" viewBox="0 0 191 46" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_2546_31)"><path d="M47.7754 23.7654L54.2509 7.75122H60.5929L54.1173 23.7654H47.7754ZM57.4065 23.7654L63.8821 7.75122H70.1829L63.7484 23.7654H57.4065ZM62.8028 37.9705L73.2048 12.1916H82.7948L72.3928 37.9705H62.8028Z" fill="#040000"/><path d="M83.9971 22.0386L89.5682 7.75122H118.276L106.055 37.9808H96.4651L106.867 12.2019H97.4519L93.5666 22.0488H83.9766L83.9971 22.0386Z" fill="#040000"/><path d="M111.02 37.9705L112.829 33.5199H117.927L136.532 7.74097H147.54L125.688 37.9705H111.01H111.02Z" fill="#040000"/><path d="M152.515 7.75122H162.146L160.337 12.2019H176.66L175.796 14.3604H185.428L184.523 16.6525H158.528L153.523 29.0897H179.517L175.889 37.9808H140.314L152.536 7.75122H152.515ZM182.221 13.4045L184.513 7.75122H179.723L177.39 13.4045H182.221ZM188.223 13.4045L190.515 7.75122H185.726L183.392 13.4045H188.223Z" fill="#040000"/><path d="M6.97921 16.7039L0 22.7374V28.7093V28.7813H0.0513933H6.97921V16.7039Z" fill="#D66548"/><path d="M19.6633 9.87891L12.6738 14.7613V28.1955H19.6633V9.87891Z" fill="#3572B7"/><path d="M33.3034 0.340332L26.3242 5.2227V27.6199H33.3034V0.340332Z" fill="#FFBC2E"/><path d="M26.3243 27.6199V33.0059L6.97987 37.8369L3.7832 39.5226V45.3403L33.3035 33.1292V27.6199H26.3243Z" fill="#2DA779"/></g><defs><clipPath id="clip0_2546_31"><rect width="190.505" height="45" fill="white" transform="translate(0 0.340332)"/></clipPath></defs></svg>
+  <div style="text-align: center; padding-top: 20px;">
+    <h2 style="font-size: 40px; margin-bottom: 32px;">明日からできる</h2>
+    <p style="font-size: 56px; font-weight: bold; color: #333;"><span style="color: #2DA779;">3つ</span>の定着のヒント</p>
+  </div>
+  <div class="slide-number">12 / 17</div>
+</section>
+
+<!-- スライド13: ヒント1 -->
+<section class="slide">
+  <div class="cta-badge">建設業の業務代行 ／ 無料相談受付中</div>
+  <svg class="logo" width="191" height="46" viewBox="0 0 191 46" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_2546_31)"><path d="M47.7754 23.7654L54.2509 7.75122H60.5929L54.1173 23.7654H47.7754ZM57.4065 23.7654L63.8821 7.75122H70.1829L63.7484 23.7654H57.4065ZM62.8028 37.9705L73.2048 12.1916H82.7948L72.3928 37.9705H62.8028Z" fill="#040000"/><path d="M83.9971 22.0386L89.5682 7.75122H118.276L106.055 37.9808H96.4651L106.867 12.2019H97.4519L93.5666 22.0488H83.9766L83.9971 22.0386Z" fill="#040000"/><path d="M111.02 37.9705L112.829 33.5199H117.927L136.532 7.74097H147.54L125.688 37.9705H111.01H111.02Z" fill="#040000"/><path d="M152.515 7.75122H162.146L160.337 12.2019H176.66L175.796 14.3604H185.428L184.523 16.6525H158.528L153.523 29.0897H179.517L175.889 37.9808H140.314L152.536 7.75122H152.515ZM182.221 13.4045L184.513 7.75122H179.723L177.39 13.4045H182.221ZM188.223 13.4045L190.515 7.75122H185.726L183.392 13.4045H188.223Z" fill="#040000"/><path d="M6.97921 16.7039L0 22.7374V28.7093V28.7813H0.0513933H6.97921V16.7039Z" fill="#D66548"/><path d="M19.6633 9.87891L12.6738 14.7613V28.1955H19.6633V9.87891Z" fill="#3572B7"/><path d="M33.3034 0.340332L26.3242 5.2227V27.6199H33.3034V0.340332Z" fill="#FFBC2E"/><path d="M26.3243 27.6199V33.0059L6.97987 37.8369L3.7832 39.5226V45.3403L33.3035 33.1292V27.6199H26.3243Z" fill="#2DA779"/></g><defs><clipPath id="clip0_2546_31"><rect width="190.505" height="45" fill="white" transform="translate(0 0.340332)"/></clipPath></defs></svg>
+  <h2><span class="step-num">1</span> 成長の可視化</h2>
+  <ul style="font-size: 24px; line-height: 2.2; margin-top: 24px;">
+    <li>3ヶ月ごとに技術チェックシートで評価</li>
+    <li>成長グラフを作成し本人にフィードバック</li>
+    <li>月1回「若手発表会」で学びを共有</li>
+  </ul>
+  <hr class="divider" style="margin-top: 24px;">
+  <p style="font-size: 22px; color: #555; line-height: 1.8;">「自分が成長しているかわからない」不安に<br>直接応える → 離職防止に効果あり</p>
+  <div class="source">出典: ビーイング「建設業の若手育成が変わる」</div>
+  <div class="slide-number">13 / 17</div>
+</section>
+
+<!-- スライド14: ヒント2 -->
+<section class="slide">
+  <div class="cta-badge">建設業の業務代行 ／ 無料相談受付中</div>
+  <svg class="logo" width="191" height="46" viewBox="0 0 191 46" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_2546_31)"><path d="M47.7754 23.7654L54.2509 7.75122H60.5929L54.1173 23.7654H47.7754ZM57.4065 23.7654L63.8821 7.75122H70.1829L63.7484 23.7654H57.4065ZM62.8028 37.9705L73.2048 12.1916H82.7948L72.3928 37.9705H62.8028Z" fill="#040000"/><path d="M83.9971 22.0386L89.5682 7.75122H118.276L106.055 37.9808H96.4651L106.867 12.2019H97.4519L93.5666 22.0488H83.9766L83.9971 22.0386Z" fill="#040000"/><path d="M111.02 37.9705L112.829 33.5199H117.927L136.532 7.74097H147.54L125.688 37.9705H111.01H111.02Z" fill="#040000"/><path d="M152.515 7.75122H162.146L160.337 12.2019H176.66L175.796 14.3604H185.428L184.523 16.6525H158.528L153.523 29.0897H179.517L175.889 37.9808H140.314L152.536 7.75122H152.515ZM182.221 13.4045L184.513 7.75122H179.723L177.39 13.4045H182.221ZM188.223 13.4045L190.515 7.75122H185.726L183.392 13.4045H188.223Z" fill="#040000"/><path d="M6.97921 16.7039L0 22.7374V28.7093V28.7813H0.0513933H6.97921V16.7039Z" fill="#D66548"/><path d="M19.6633 9.87891L12.6738 14.7613V28.1955H19.6633V9.87891Z" fill="#3572B7"/><path d="M33.3034 0.340332L26.3242 5.2227V27.6199H33.3034V0.340332Z" fill="#FFBC2E"/><path d="M26.3243 27.6199V33.0059L6.97987 37.8369L3.7832 39.5226V45.3403L33.3035 33.1292V27.6199H26.3243Z" fill="#2DA779"/></g><defs><clipPath id="clip0_2546_31"><rect width="190.505" height="45" fill="white" transform="translate(0 0.340332)"/></clipPath></defs></svg>
+  <h2><span class="step-num">2</span> 先輩が面倒を見る体制</h2>
+  <div style="margin-top: 24px;">
+    <p style="font-size: 24px; color: #555; line-height: 1.8; margin-bottom: 20px;">後藤組の事例：13年前から新卒採用を本格化</p>
+    <ul style="font-size: 22px; line-height: 2.2;">
+      <li>「見て覚えろ」文化を廃止</li>
+      <li>新卒OBが後輩の新卒を育成する仕組み</li>
+      <li>先輩がしっかり面倒を見る体制を構築</li>
+    </ul>
+    <hr class="divider" style="margin-top: 24px;">
+    <p style="font-size: 22px; color: #2DA779; font-weight: bold;">→ 結果：離職率が大きく低下</p>
+  </div>
+  <div class="source">出典: PR TIMES</div>
+  <div class="slide-number">14 / 17</div>
+</section>
+
+<!-- スライド15: ヒント3 -->
+<section class="slide">
+  <div class="cta-badge">建設業の業務代行 ／ 無料相談受付中</div>
+  <svg class="logo" width="191" height="46" viewBox="0 0 191 46" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_2546_31)"><path d="M47.7754 23.7654L54.2509 7.75122H60.5929L54.1173 23.7654H47.7754ZM57.4065 23.7654L63.8821 7.75122H70.1829L63.7484 23.7654H57.4065ZM62.8028 37.9705L73.2048 12.1916H82.7948L72.3928 37.9705H62.8028Z" fill="#040000"/><path d="M83.9971 22.0386L89.5682 7.75122H118.276L106.055 37.9808H96.4651L106.867 12.2019H97.4519L93.5666 22.0488H83.9766L83.9971 22.0386Z" fill="#040000"/><path d="M111.02 37.9705L112.829 33.5199H117.927L136.532 7.74097H147.54L125.688 37.9705H111.01H111.02Z" fill="#040000"/><path d="M152.515 7.75122H162.146L160.337 12.2019H176.66L175.796 14.3604H185.428L184.523 16.6525H158.528L153.523 29.0897H179.517L175.889 37.9808H140.314L152.536 7.75122H152.515ZM182.221 13.4045L184.513 7.75122H179.723L177.39 13.4045H182.221ZM188.223 13.4045L190.515 7.75122H185.726L183.392 13.4045H188.223Z" fill="#040000"/><path d="M6.97921 16.7039L0 22.7374V28.7093V28.7813H0.0513933H6.97921V16.7039Z" fill="#D66548"/><path d="M19.6633 9.87891L12.6738 14.7613V28.1955H19.6633V9.87891Z" fill="#3572B7"/><path d="M33.3034 0.340332L26.3242 5.2227V27.6199H33.3034V0.340332Z" fill="#FFBC2E"/><path d="M26.3243 27.6199V33.0059L6.97987 37.8369L3.7832 39.5226V45.3403L33.3035 33.1292V27.6199H26.3243Z" fill="#2DA779"/></g><defs><clipPath id="clip0_2546_31"><rect width="190.505" height="45" fill="white" transform="translate(0 0.340332)"/></clipPath></defs></svg>
+  <h2><span class="step-num">3</span> 理念で共感を作る</h2>
+  <div style="margin-top: 24px;">
+    <p style="font-size: 24px; color: #555; line-height: 1.8; margin-bottom: 20px;">横山建設の事例：理念共感型の直接採用</p>
+    <ul style="font-size: 22px; line-height: 2.2;">
+      <li>求人サイト頼みを脱却</li>
+      <li>「真面目さ」を最重視した理念共感型採用</li>
+      <li>わずか1ヶ月で若手人材の採用に成功</li>
+    </ul>
+    <hr class="divider" style="margin-top: 24px;">
+    <p style="font-size: 22px; color: #555; line-height: 1.8;">SNS活用で「この会社で働きたい」を作る<br>→ Z世代はYouTube・SNSから情報を得る</p>
+  </div>
+  <div class="source">出典: PR TIMES</div>
+  <div class="slide-number">15 / 17</div>
+</section>
+
+<!-- スライド16: まとめ -->
+<section class="slide">
+  <div class="cta-badge">建設業の業務代行 ／ 無料相談受付中</div>
+  <svg class="logo" width="191" height="46" viewBox="0 0 191 46" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_2546_31)"><path d="M47.7754 23.7654L54.2509 7.75122H60.5929L54.1173 23.7654H47.7754ZM57.4065 23.7654L63.8821 7.75122H70.1829L63.7484 23.7654H57.4065ZM62.8028 37.9705L73.2048 12.1916H82.7948L72.3928 37.9705H62.8028Z" fill="#040000"/><path d="M83.9971 22.0386L89.5682 7.75122H118.276L106.055 37.9808H96.4651L106.867 12.2019H97.4519L93.5666 22.0488H83.9766L83.9971 22.0386Z" fill="#040000"/><path d="M111.02 37.9705L112.829 33.5199H117.927L136.532 7.74097H147.54L125.688 37.9705H111.01H111.02Z" fill="#040000"/><path d="M152.515 7.75122H162.146L160.337 12.2019H176.66L175.796 14.3604H185.428L184.523 16.6525H158.528L153.523 29.0897H179.517L175.889 37.9808H140.314L152.536 7.75122H152.515ZM182.221 13.4045L184.513 7.75122H179.723L177.39 13.4045H182.221ZM188.223 13.4045L190.515 7.75122H185.726L183.392 13.4045H188.223Z" fill="#040000"/><path d="M6.97921 16.7039L0 22.7374V28.7093V28.7813H0.0513933H6.97921V16.7039Z" fill="#D66548"/><path d="M19.6633 9.87891L12.6738 14.7613V28.1955H19.6633V9.87891Z" fill="#3572B7"/><path d="M33.3034 0.340332L26.3242 5.2227V27.6199H33.3034V0.340332Z" fill="#FFBC2E"/><path d="M26.3243 27.6199V33.0059L6.97987 37.8369L3.7832 39.5226V45.3403L33.3035 33.1292V27.6199H26.3243Z" fill="#2DA779"/></g><defs><clipPath id="clip0_2546_31"><rect width="190.505" height="45" fill="white" transform="translate(0 0.340332)"/></clipPath></defs></svg>
+  <h2>今日のまとめ</h2>
+  <div style="margin-top: 24px;">
+    <div class="step-item">
+      <span class="step-num">1</span>
+      <div class="step-text"><strong>「来ない」ではなく「辞める」</strong><br>新卒入職者は増加中。問題は定着</div>
+    </div>
+    <div class="step-item">
+      <span class="step-num">2</span>
+      <div class="step-text"><strong>企業と若者の認識ギャップ</strong><br>「根性がない」ではなく構造的な問題</div>
+    </div>
+    <div class="step-item">
+      <span class="step-num">3</span>
+      <div class="step-text"><strong>明日からできる3つのヒント</strong><br>成長の可視化・先輩育成体制・理念共感</div>
+    </div>
+  </div>
+  <div class="slide-number">16 / 17</div>
+</section>
+
+<!-- スライド17: エンディング -->
+<section class="slide">
+  <div class="cta-badge">建設業の業務代行 ／ 無料相談受付中</div>
+  <svg class="logo" width="191" height="46" viewBox="0 0 191 46" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_2546_31)"><path d="M47.7754 23.7654L54.2509 7.75122H60.5929L54.1173 23.7654H47.7754ZM57.4065 23.7654L63.8821 7.75122H70.1829L63.7484 23.7654H57.4065ZM62.8028 37.9705L73.2048 12.1916H82.7948L72.3928 37.9705H62.8028Z" fill="#040000"/><path d="M83.9971 22.0386L89.5682 7.75122H118.276L106.055 37.9808H96.4651L106.867 12.2019H97.4519L93.5666 22.0488H83.9766L83.9971 22.0386Z" fill="#040000"/><path d="M111.02 37.9705L112.829 33.5199H117.927L136.532 7.74097H147.54L125.688 37.9705H111.01H111.02Z" fill="#040000"/><path d="M152.515 7.75122H162.146L160.337 12.2019H176.66L175.796 14.3604H185.428L184.523 16.6525H158.528L153.523 29.0897H179.517L175.889 37.9808H140.314L152.536 7.75122H152.515ZM182.221 13.4045L184.513 7.75122H179.723L177.39 13.4045H182.221ZM188.223 13.4045L190.515 7.75122H185.726L183.392 13.4045H188.223Z" fill="#040000"/><path d="M6.97921 16.7039L0 22.7374V28.7093V28.7813H0.0513933H6.97921V16.7039Z" fill="#D66548"/><path d="M19.6633 9.87891L12.6738 14.7613V28.1955H19.6633V9.87891Z" fill="#3572B7"/><path d="M33.3034 0.340332L26.3242 5.2227V27.6199H33.3034V0.340332Z" fill="#FFBC2E"/><path d="M26.3243 27.6199V33.0059L6.97987 37.8369L3.7832 39.5226V45.3403L33.3035 33.1292V27.6199H26.3243Z" fill="#2DA779"/></g><defs><clipPath id="clip0_2546_31"><rect width="190.505" height="45" fill="white" transform="translate(0 0.340332)"/></clipPath></defs></svg>
+  <div style="text-align: center; padding-top: 10px;">
+    <h2 style="font-size: 36px; margin-bottom: 28px;">皆さんの現場ではどうですか？</h2>
+    <p style="font-size: 24px; color: #555; line-height: 2.0; margin-bottom: 32px;">若手定着の工夫・成功事例があれば<br>ぜひコメントで教えてください</p>
+    <hr class="divider">
+    <p style="font-size: 22px; color: #777; line-height: 2.0; margin-top: 20px;">チャンネル登録・高評価お願いします<br>次回もお楽しみに！</p>
+    <hr class="divider">
+    <p style="font-size: 14px; color: #bbb; margin-top: 16px;">出典: 厚生労働省 / 帝国データバンク / 日本建設業連合会 / Business Insider Japan / トプコン / 職人道場 / ビーイング / PR TIMES</p>
+  </div>
+  <div class="slide-number">17 / 17</div>
+</section>
+
+</div><!-- /slide-container -->
+<div class="fullscreen-hint">← → でスライド切替　／　F でフルスクリーン</div>
+<script>
+  const slides = document.querySelectorAll('.slide');
+  let current = 0;
+  function show(n) {
+    slides[current].classList.remove('active');
+    current = (n + slides.length) % slides.length;
+    slides[current].classList.add('active');
+  }
+  function scaleSlides() {
+    const c = document.getElementById('slide-container');
+    if (!c) return;
+    const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    c.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', scaleSlides);
+  document.addEventListener('fullscreenchange', scaleSlides);
+  scaleSlides();
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ') show(current + 1);
+    if (e.key === 'ArrowLeft') show(current - 1);
+    if (e.key === 'f' || e.key === 'F') {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen();
+      }
+    }
+  });
+</script>
+</body>
+</html>
